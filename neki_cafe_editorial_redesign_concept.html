@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neki Cafe • Artisan Coffee & Brunch on King Street, Knutsford</title>
+  <meta name="description" content="An independent, award-winning cafe in the heart of Knutsford serving specialty lattes, seasonal plates, and homemade bakes every day." />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#FAF7F2',
+            stonewarm: '#F3ECE3',
+            espresso: '#1E1916',
+            terracotta: '#B67E5E',
+            'terracotta-dark': '#9E684A',
+            sage: '#5C6B5E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'editorial': '0 24px 60px -20px rgba(30, 25, 22, 0.14)',
+            'soft': '0 10px 30px -12px rgba(30, 25, 22, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base editorial styling */
+    body {
+      background-color: #FAF7F2;
+      color: #1E1916;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle grain overlay for tactile artisan paper feel */
+    .paper-grain {
+      background-image: radial-gradient(rgba(30, 25, 22, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth tab panel transition */
+    .menu-fade {
+      animation: menuFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes menuFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6C7B7;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B67E5E;
+    }
+
+    /* Hide horizontal scrollbar on awards strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-espresso">
+
+  <!-- =========================================================
+       1. STICKY FROSTED-GLASS NAVBAR
+  ========================================================== -->
+  <header id="navbar" class="sticky top-0 z-50 w-full transition-all duration-300 bg-linen/80 backdrop-blur-md border-b border-espresso/8">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo: Circular Rose-Gold "nk" Monogram + Wordmark -->
+      <a href="#top" class="flex items-center gap-3.5 group focus:outline-none">
+        <div class="w-11 h-11 rounded-full transition-transform duration-300 group-hover:scale-105">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" aria-label="Neki Cafe monogram logo">
+            <circle cx="32" cy="32" r="29" stroke="#B67E5E" stroke-width="1.6" fill="#FAF7F2"/>
+            <circle cx="32" cy="32" r="24.5" stroke="#B67E5E" stroke-width="0.6" stroke-dasharray="2 2.5" opacity="0.7"/>
+            <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="#1E1916" font-family="'Cormorant Garamond', Georgia, serif" font-size="25" font-style="italic" font-weight="600" letter-spacing="-0.03em">nk</text>
+          </svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-sans text-sm sm:text-[15px] font-semibold tracking-[0.22em] text-espresso uppercase">Neki Cafe</span>
+          <span class="text-[10px] tracking-[0.18em] text-terracotta uppercase mt-1">Knutsford</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-espresso/80">
+        <a href="#story" class="hover:text-terracotta transition-colors">Story</a>
+        <a href="#menu" class="hover:text-terracotta transition-colors">Menu</a>
+        <a href="#awards" class="hover:text-terracotta transition-colors">Awards</a>
+        <a href="#visit" class="hover:text-terracotta transition-colors">Visit</a>
+      </nav>
+
+      <!-- Desktop Right CTA -->
+      <div class="hidden md:flex items-center">
+        <a href="#visit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-espresso text-linen text-xs font-semibold tracking-wider uppercase hover:bg-terracotta transition-colors duration-300 shadow-soft">
+          <span>Find Us</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-full border border-espresso/15 text-espresso hover:bg-stonewarm transition-colors" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-linen/95 backdrop-blur-xl border-b border-espresso/10 px-6 pb-7 pt-3">
+      <nav class="flex flex-col space-y-4 text-base font-medium text-espresso">
+        <a href="#story" class="mobile-nav-link py-1.5 border-b border-espresso/8">Story</a>
+        <a href="#menu" class="mobile-nav-link py-1.5 border-b border-espresso/8">Menu</a>
+        <a href="#awards" class="mobile-nav-link py-1.5 border-b border-espresso/8">Awards</a>
+        <a href="#visit" class="mobile-nav-link py-1.5 border-b border-espresso/8">Visit</a>
+        <a href="#visit" class="mobile-nav-link mt-2 inline-flex justify-center items-center gap-2 w-full py-3.5 rounded-full bg-espresso text-linen text-xs font-semibold tracking-widest uppercase">
+          Find Us on King Street
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- =========================================================
+         2. EDITORIAL HERO SECTION
+    ========================================================== -->
+    <section class="relative paper-grain overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+      <!-- Soft warm ambient glows -->
+      <div class="pointer-events-none absolute -top-24 right-0 w-96 h-96 bg-terracotta/10 rounded-full blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 bg-sage/10 rounded-full blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-6 space-y-7 reveal">
+          <!-- Top Pill Badge -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-terracotta/30 shadow-sm text-xs font-medium text-espresso/85">
+            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+            <span>Tripadvisor Travelers' Choice 2024 • Knutsford, UK</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="font-serif text-[2.95rem] sm:text-6xl lg:text-[4.25rem] font-medium leading-[1.06] tracking-[-0.02em] text-espresso">
+            Handcrafted coffee &amp; <em class="italic font-medium text-terracotta">warm brunch</em> on King Street.
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-espresso/70 leading-relaxed max-w-xl">
+            An independent, award-winning cafe in the heart of Knutsford serving specialty lattes, seasonal plates, and homemade bakes every day.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#menu" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-espresso text-linen text-sm font-medium hover:bg-terracotta transition-all duration-300 shadow-soft hover:-translate-y-0.5">
+              <span>Explore the Menu</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=19+King+St+Knutsford+WA16+6DW+UK" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-transparent border border-espresso/25 text-espresso text-sm font-medium hover:border-terracotta hover:text-terracotta hover:bg-white/60 transition-all duration-300">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Get Directions</span>
+            </a>
+          </div>
+
+          <!-- Subtle location note -->
+          <div class="pt-4 flex items-center gap-6 text-xs text-espresso/55 border-t border-espresso/10 max-w-md">
+            <span class="flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              19 King St, WA16 6DW
+            </span>
+            <span class="flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Fresh Bakes Daily
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Editorial Layered Photo Showcase -->
+        <div class="lg:col-span-6 relative reveal" style="transition-delay: 120ms;">
+          <div class="relative mx-auto max-w-lg lg:max-w-none">
+            
+            <!-- Background warm stone layered card -->
+            <div class="hidden sm:block absolute -top-5 -right-5 w-4/5 h-4/5 rounded-[2rem] bg-stonewarm border border-terracotta/15 -z-10"></div>
+
+            <!-- Main High-Res Specialty Latte Art Photo -->
+            <div class="relative rounded-[2rem] overflow-hidden shadow-editorial border border-white/70 bg-stonewarm aspect-[4/5] sm:aspect-[5/5]">
+              <img 
+                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85" 
+                alt="Specialty latte art and artisan coffee served at Neki Cafe" 
+                onerror="this.src='https://placehold.co/900x1000/F3ECE3/1E1916?text=Neki+Cafe+Coffee'"
+                class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
+              />
+              <!-- Subtle bottom gradient for badge legibility -->
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso/30 via-transparent to-transparent"></div>
+            </div>
+
+            <!-- Secondary Overlapping Brunch Photo Card (Desktop/Tablet) -->
+            <div class="hidden sm:block absolute -bottom-7 -left-8 w-44 md:w-52 rounded-2xl overflow-hidden shadow-editorial border-4 border-linen bg-stonewarm aspect-square">
+              <img 
+                src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80" 
+                alt="Warm sourdough avocado brunch plate" 
+                onerror="this.src='https://placehold.co/400x400/F3ECE3/1E1916?text=Warm+Brunch'"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- Floating Glass Badge -->
+            <div class="absolute bottom-5 right-5 sm:bottom-6 sm:right-6 bg-white/85 backdrop-blur-md border border-white/80 rounded-2xl px-4 py-3 shadow-soft flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-terracotta/15 flex items-center justify-center text-terracotta shrink-0">
+                <svg class="w-4 h-4 fill-terracotta" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+              </div>
+              <div class="leading-tight">
+                <p class="text-xs sm:text-sm font-semibold text-espresso">4.9★ on Tripadvisor</p>
+                <p class="text-[11px] text-espresso/60">19 King St, Knutsford</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. AWARDS & RECOGNITION SHOWCASE BAND (DARK ESPRESSO)
+    ========================================================== -->
+    <section id="awards" class="bg-espresso text-linen py-12 sm:py-16 border-y border-white/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-terracotta mb-2">Awards &amp; Recognition</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-linen">Celebrated across Cheshire &amp; beyond</h2>
+          </div>
+          <p class="text-sm text-linen/60 max-w-sm">
+            Honoured by guests and regional judges year after year for consistency, warmth, and craft.
+          </p>
+        </div>
+
+        <!-- Sleek Horizontal Badges Grid / Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3.5 reveal" style="transition-delay: 80ms;">
+          
+          <!-- Award 1 -->
+          <div class="group rounded-2xl border border-terracotta/30 bg-white/[0.04] hover:bg-terracotta/15 p-4 transition-all duration-300 flex flex-col items-center text-center justify-center min-h-[120px]">
+            <div class="w-8 h-8 rounded-full border border-terracotta/60 flex items-center justify-center mb-2.5 text-terracotta">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
+            <p class="font-serif text-base font-medium leading-tight text-linen">Tripadvisor Travelers' Choice</p>
+            <span class="mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-terracotta/20 text-[10px] font-semibold tracking-wider text-terracotta uppercase">2024</span>
+          </div>
+
+          <!-- Award 2 -->
+          <div class="group rounded-2xl border border-white/12 bg-white/[0.03] hover:bg-terracotta/15 p-4 transition-all duration-300 flex flex-col items-center text-center justify-center min-h-[120px]">
+            <div class="w-8 h-8 rounded-full border border-terracotta/50 flex items-center justify-center mb-2.5 text-terracotta">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <p class="font-serif text-base font-medium leading-tight text-linen">Tripadvisor Travelers' Choice</p>
+            <span class="mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold tracking-wider text-linen/80 uppercase">2022</span>
+          </div>
+
+          <!-- Award 3 -->
+          <div class="group rounded-2xl border border-white/12 bg-white/[0.03] hover:bg-terracotta/15 p-4 transition-all duration-300 flex flex-col items-center text-center justify-center min-h-[120px]">
+            <div class="w-8 h-8 rounded-full border border-terracotta/50 flex items-center justify-center mb-2.5 text-terracotta">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <p class="font-serif text-base font-medium leading-tight text-linen">Tripadvisor Travelers' Choice</p>
+            <span class="mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold tracking-wider text-linen/80 uppercase">2021</span>
+          </div>
+
+          <!-- Award 4 -->
+          <div class="group rounded-2xl border border-white/12 bg-white/[0.03] hover:bg-terracotta/15 p-4 transition-all duration-300 flex flex-col items-center text-center justify-center min-h-[120px]">
+            <div class="w-8 h-8 rounded-full border border-terracotta/50 flex items-center justify-center mb-2.5 text-terracotta">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="font-serif text-base font-medium leading-tight text-linen">England's Business Awards</p>
+            <span class="mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold tracking-wider text-linen/80 uppercase">Grand Finalist 2022</span>
+          </div>
+
+          <!-- Award 5 -->
+          <div class="group rounded-2xl border border-terracotta/30 bg-white/[0.04] hover:bg-terracotta/15 p-4 transition-all duration-300 flex flex-col items-center text-center justify-center min-h-[120px]">
+            <div class="w-8 h-8 rounded-full border border-terracotta/60 flex items-center justify-center mb-2.5 text-terracotta">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
+            <p class="font-serif text-base font-medium leading-tight text-linen">The Best of Guardian</p>
+            <span class="mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-terracotta/20 text-[10px] font-semibold tracking-wider text-terracotta uppercase">Winner 2022</span>
+          </div>
+
+          <!-- Award 6 -->
+          <div class="group rounded-2xl border border-white/12 bg-white/[0.03] hover:bg-terracotta/15 p-4 transition-all duration-300 flex flex-col items-center text-center justify-center min-h-[120px]">
+            <div class="w-8 h-8 rounded-full border border-terracotta/50 flex items-center justify-center mb-2.5 text-terracotta">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <p class="font-serif text-base font-medium leading-tight text-linen">The Best of Guardian</p>
+            <span class="mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold tracking-wider text-linen/80 uppercase">Nominee 2023</span>
+          </div>
+
+          <!-- Award 7 -->
+          <div class="group rounded-2xl border border-white/12 bg-white/[0.03] hover:bg-terracotta/15 p-4 transition-all duration-300 flex flex-col items-center text-center justify-center min-h-[120px] sm:col-span-2 lg:col-span-1">
+            <div class="w-8 h-8 rounded-full border border-terracotta/50 flex items-center justify-center mb-2.5 text-terracotta">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="font-serif text-base font-medium leading-tight text-linen">Restaurant Guru Best Cafe</p>
+            <span class="mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold tracking-wider text-linen/80 uppercase">2023</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. OUR STORY & ATMOSPHERE SECTION (#story)
+    ========================================================== -->
+    <section id="story" class="py-20 sm:py-28 bg-linen">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <!-- Left Cinema Video Preview Card -->
+        <div class="lg:col-span-6 reveal">
+          <div class="relative rounded-[2rem] overflow-hidden shadow-editorial bg-espresso aspect-[4/3] group cursor-pointer" id="video-trigger" role="button" tabindex="0" aria-label="Watch Neki Cafe Knutsford atmosphere preview">
+            <img 
+              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=85" 
+              alt="Coffee pouring in a cozy cafe interior" 
+              onerror="this.src='https://placehold.co/1000x750/1E1916/FAF7F2?text=Neki+Cafe+Interior'"
+              class="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-80 transition-all duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/20 to-transparent"></div>
+            
+            <!-- Play Button Overlay -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <div class="w-20 h-20 rounded-full bg-linen/90 backdrop-blur-md text-espresso flex items-center justify-center shadow-editorial group-hover:scale-110 group-hover:bg-terracotta group-hover:text-linen transition-all duration-300">
+                <svg class="w-7 h-7 ml-1 fill-current" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+              <span class="mt-4 text-xs font-semibold tracking-[0.2em] uppercase text-linen/90">Inside Neki Cafe</span>
+            </div>
+
+            <!-- Subtle bottom caption -->
+            <div class="absolute bottom-5 left-6 right-6 flex items-center justify-between text-xs text-linen/80">
+              <span>Morning pour on King Street</span>
+              <span class="px-2.5 py-1 rounded-full bg-black/35 backdrop-blur-sm">01:15 Film Preview</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Story Copy -->
+        <div class="lg:col-span-6 space-y-6 reveal" style="transition-delay: 100ms;">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-terracotta">Our Story</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium leading-[1.1] text-espresso">
+            A quiet ritual in the heart of <em class="italic text-terracotta">Knutsford</em>.
+          </h2>
+          <p class="text-base text-espresso/75 leading-relaxed">
+            Nestled at 19 King Street, Neki Cafe was built around a simple belief: good coffee should feel unhurried, and a local cafe should feel like an extension of home. Every morning begins with freshly ground specialty espresso, warm pastries out of the oven, and plates prepared to order.
+          </p>
+          <p class="text-base text-espresso/75 leading-relaxed">
+            Whether you are stopping by for a morning flat white before a walk through Tatton Park, catching up with friends over brunch, or bringing your four-legged companion in from the rain, there is always a warm table waiting.
+          </p>
+
+          <!-- 3 Highlight Pills -->
+          <div class="pt-4 flex flex-wrap gap-3">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-stonewarm border border-terracotta/20 text-sm font-medium text-espresso">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              <span>Locally Loved</span>
+            </div>
+            <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-stonewarm border border-sage/25 text-sm font-medium text-espresso">
+              <span class="w-2 h-2 rounded-full bg-sage"></span>
+              <span>Fresh Daily</span>
+            </div>
+            <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-stonewarm border border-espresso/15 text-sm font-medium text-espresso">
+              <span class="w-2 h-2 rounded-full bg-espresso"></span>
+              <span>Dog Friendly</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. INTERACTIVE CAFE MENU PREVIEW (#menu)
+    ========================================================== -->
+    <section id="menu" class="py-20 sm:py-28 bg-stonewarm/70 border-y border-espresso/8">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-terracotta mb-2">From the Kitchen &amp; Bar</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium text-espresso mb-4">Seasonal Menu Preview</h2>
+          <p class="text-sm sm:text-base text-espresso/70">
+            Thoughtfully sourced ingredients, house-made sauces, and expertly dialled espresso served throughout the day.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12 reveal" role="tablist" aria-label="Menu categories">
+          <button type="button" data-category="brunch" class="menu-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 bg-espresso text-linen shadow-soft">
+            All Day Brunch
+          </button>
+          <button type="button" data-category="coffee" class="menu-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 bg-white text-espresso/75 hover:text-espresso border border-espresso/10">
+            Specialty Coffee
+          </button>
+          <button type="button" data-category="bakes" class="menu-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 bg-white text-espresso/75 hover:text-espresso border border-espresso/10">
+            Sweets &amp; Bakes
+          </button>
+          <button type="button" data-category="cold" class="menu-tab px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 bg-white text-espresso/75 hover:text-espresso border border-espresso/10">
+            Cold &amp; Fresh
+          </button>
+        </div>
+
+        <!-- Menu Items 2-Column Grid -->
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 min-h-[260px]">
+          <!-- Rendered dynamically via JavaScript -->
+        </div>
+
+        <!-- Note at Bottom -->
+        <p class="text-center text-xs text-espresso/55 mt-10 italic">
+          Seasonal menu concept. Sample items shown for design preview.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. VISIT US / FIND US SECTION (#visit)
+    ========================================================== -->
+    <section id="visit" class="py-20 sm:py-28 bg-linen">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        
+        <div class="text-center max-w-xl mx-auto mb-14 reveal">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-terracotta mb-2">Visit Us</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium text-espresso">Find us on King Street</h2>
+        </div>
+
+        <div class="bg-white rounded-[2rem] shadow-editorial border border-espresso/8 overflow-hidden grid grid-cols-1 lg:grid-cols-12 reveal">
+          
+          <!-- Left Info & Enquiry Form -->
+          <div class="lg:col-span-5 p-7 sm:p-10 lg:p-12 flex flex-col justify-between space-y-8 bg-white">
+            <div class="space-y-6">
+              <!-- Address -->
+              <div>
+                <h3 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta mb-1.5">Address</h3>
+                <p class="font-serif text-2xl font-medium text-espresso">19 King Street</p>
+                <p class="text-sm text-espresso/70">Knutsford, Cheshire, WA16 6DW, UK</p>
+              </div>
+
+              <!-- Opening Hours -->
+              <div class="border-t border-espresso/10 pt-5">
+                <h3 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta mb-3">Opening Hours</h3>
+                <div class="space-y-2 text-sm">
+                  <div class="flex justify-between text-espresso/85">
+                    <span>Monday to Saturday</span>
+                    <span class="font-medium">08:30 AM – 04:30 PM</span>
+                  </div>
+                  <div class="flex justify-between text-espresso/85">
+                    <span>Sunday</span>
+                    <span class="font-medium">09:30 AM – 04:00 PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Open in Google Maps button -->
+              <div>
+                <a href="https://www.google.com/maps/search/?api=1&query=19+King+St+Knutsford+WA16+6DW+UK" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-espresso/20 text-xs font-semibold uppercase tracking-wider text-espresso hover:bg-espresso hover:text-linen transition-colors">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Open in Google Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- Compact Quick Enquiry Form -->
+            <div class="border-t border-espresso/10 pt-6">
+              <h3 class="font-serif text-xl font-medium text-espresso mb-3">Send a Quick Enquiry</h3>
+              <form id="enquiry-form" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input type="text" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl bg-linen border border-espresso/10 text-sm text-espresso placeholder:text-espresso/40 focus:outline-none focus:border-terracotta transition-colors" />
+                  <input type="email" required placeholder="Email address" class="w-full px-4 py-2.5 rounded-xl bg-linen border border-espresso/10 text-sm text-espresso placeholder:text-espresso/40 focus:outline-none focus:border-terracotta transition-colors" />
+                </div>
+                <textarea rows="2" required placeholder="Table question, private event, or hello..." class="w-full px-4 py-2.5 rounded-xl bg-linen border border-espresso/10 text-sm text-espresso placeholder:text-espresso/40 focus:outline-none focus:border-terracotta transition-colors resize-none"></textarea>
+                <button type="submit" class="w-full py-3 rounded-full bg-espresso text-linen text-xs font-semibold uppercase tracking-[0.18em] hover:bg-terracotta transition-colors duration-300">
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Embedded Google Map -->
+          <div class="lg:col-span-7 min-h-[340px] lg:min-h-full bg-stonewarm p-3 sm:p-4">
+            <div class="w-full h-full rounded-[1.5rem] overflow-hidden border border-espresso/10">
+              <iframe 
+                title="Neki Cafe location map at 19 King St, Knutsford WA16 6DW, UK"
+                src="https://maps.google.com/maps?q=19%20King%20St,%20Knutsford%20WA16%206DW,%20UK&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                class="w-full h-full min-h-[320px] border-0"
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       7. MINIMAL EDITORIAL FOOTER
+  ========================================================== -->
+  <footer class="bg-espresso text-linen pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-white/10">
+        
+        <!-- Monogram + Title -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-full">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <circle cx="32" cy="32" r="29" stroke="#B67E5E" stroke-width="1.6" fill="#1E1916"/>
+              <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="#FAF7F2" font-family="'Cormorant Garamond', Georgia, serif" font-size="25" font-style="italic" font-weight="600">nk</text>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-semibold tracking-[0.22em] uppercase text-linen">Neki Cafe • 19 King St, Knutsford</p>
+            <p class="text-[11px] text-linen/55 mt-0.5">Independent Specialty Coffee &amp; Brunch</p>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="flex flex-wrap justify-center gap-6 text-xs uppercase tracking-widest text-linen/70">
+          <a href="#story" class="hover:text-terracotta transition-colors">Story</a>
+          <a href="#menu" class="hover:text-terracotta transition-colors">Menu</a>
+          <a href="#awards" class="hover:text-terracotta transition-colors">Awards</a>
+          <a href="#visit" class="hover:text-terracotta transition-colors">Visit</a>
+        </div>
+      </div>
+
+      <!-- Copyright & Pitch Ribbon -->
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-linen/50">
+        <p>© 2026 Neki Cafe. All Rights Reserved.</p>
+        <p class="px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] text-linen/65">
+          Redesign concept prepared by Saikat Sardar
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       VIDEO PREVIEW MODAL
+  ========================================================== -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/85 backdrop-blur-sm p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="relative w-full max-w-3xl rounded-3xl bg-espresso border border-white/15 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+        <h3 id="video-modal-title" class="font-serif text-xl text-linen">Inside Neki Cafe • Knutsford</h3>
+        <button id="video-close" type="button" class="p-2 rounded-full text-linen/70 hover:text-linen hover:bg-white/10 transition-colors" aria-label="Close video preview">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+        </button>
+      </div>
+      <div class="aspect-video bg-black flex flex-col items-center justify-center text-center p-8 relative">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=80" alt="Neki Cafe atmosphere preview" class="absolute inset-0 w-full h-full object-cover opacity-35" />
+        <div class="relative z-10 max-w-md space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta/25 border border-terracotta/40 text-terracotta text-[11px] font-semibold uppercase tracking-widest">
+            Cinema Reel Placeholder
+          </div>
+          <p class="font-serif text-3xl text-linen">Morning pours, warm plates &amp; King Street charm</p>
+          <p class="text-sm text-linen/75">
+            Your custom short film showcasing Neki Cafe Knutsford can be embedded right here on launch.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+  ========================================================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="flex items-center gap-3 px-5 py-3.5 rounded-full bg-espresso text-linen shadow-editorial border border-terracotta/40 text-sm">
+      <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+      <span>Thank you! Your enquiry has been noted for this preview.</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: INTERACTIVITY & ANIMATIONS
+  ========================================================== -->
+  <script>
+    // 1. Mobile Navigation Drawer Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    function toggleMenu() {
+      const isHidden = mobileDrawer.classList.contains('hidden');
+      mobileDrawer.classList.toggle('hidden', !isHidden);
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+      mobileBtn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    mobileBtn.addEventListener('click', toggleMenu);
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileDrawer.classList.contains('hidden')) toggleMenu();
+      });
+    });
+
+    // 2. Interactive Menu Data & Filtering
+    const menuData = {
+      brunch: [
+        { name: 'Smashed Avocado & Poached Eggs', desc: 'Toasted artisan sourdough, whipped feta, chilli flakes, and lemon herb oil.', price: '£11.50', tag: 'V' },
+        { name: 'Smoked Salmon Royale', desc: 'Scottish smoked salmon, softly poached free-range eggs, and warm hollandaise on English muffin.', price: '£13.25', tag: '' },
+        { name: 'Wild Mushroom Tartine', desc: 'Garlic thyme chestnut mushrooms, truffle crema, and pickled shallots on toasted country loaf.', price: '£10.95', tag: 'VG' },
+        { name: 'Neki Full Artisan Breakfast', desc: 'Locally sourced sausages, smoked bacon, roasted vine tomatoes, hash brown, and sourdough toast.', price: '£13.95', tag: '' },
+        { name: 'Whipped Ricotta & Berry Pancakes', desc: 'Fluffy buttermilk stack topped with seasonal compote, toasted pistachios, and maple syrup.', price: '£11.20', tag: 'V' },
+        { name: 'Halloumi & Harissa Flatbread', desc: 'Chargrilled halloumi, roasted red peppers, rocket, pomegranate molasses, and mint yoghurt.', price: '£12.50', tag: 'GF' },
+      ],
+      coffee: [
+        { name: 'Specialty Flat White', desc: 'Double ristretto pulled from our house seasonal blend with velvety micro-foam.', price: '£3.60', tag: '' },
+        { name: 'Oat Honey Cinnamon Latte', desc: 'Smooth espresso sweetened with blossom honey and a gentle dusting of Ceylon cinnamon.', price: '£4.25', tag: 'VG' },
+        { name: 'Single Origin Pour-Over', desc: 'Hand-brewed filter coffee highlighting delicate floral and stone fruit tasting notes.', price: '£4.50', tag: 'VG' },
+        { name: 'Dirty Chai Latte', desc: 'Spiced black tea infusion layered with silky steamed milk and a shot of rich espresso.', price: '£4.40', tag: 'V' },
+        { name: 'Cortado', desc: 'Equal parts bold double espresso and lightly textured warm milk in a classic glass.', price: '£3.40', tag: '' },
+        { name: 'Luxury Hot Chocolate', desc: 'Belcolade dark chocolate melted into steamed milk with optional toasted marshmallow.', price: '£3.95', tag: 'GF' },
+      ],
+      bakes: [
+        { name: 'Cardamom & Brown Butter Knot', desc: 'Soft brioche dough twisted with freshly ground cardamom and pearl sugar, baked each morning.', price: '£3.85', tag: 'V' },
+        { name: 'Pistachio & Rosewater Loaf', desc: 'Moist almond sponge finished with light rosewater glaze and crushed green pistachios.', price: '£4.20', tag: 'GF' },
+        { name: 'Classic Almond Croissant', desc: 'Flaky butter pastry filled with rich frangipane cream and toasted flaked almonds.', price: '£3.95', tag: 'V' },
+        { name: 'Dark Chocolate & Sea Salt Cookie', desc: 'Crisp edges with a gooey dark chocolate centre and flaky Maldon sea salt.', price: '£3.10', tag: 'V' },
+        { name: 'Warm Scone & Clotted Cream', desc: 'Served fresh with Cornish clotted cream and strawberry preserve.', price: '£4.50', tag: 'V' },
+        { name: 'Vegan Biscoff Banana Bread', desc: 'Lightly toasted slice served with spiced caramelised biscuit spread.', price: '£3.95', tag: 'VG' },
+      ],
+      cold: [
+        { name: 'Iced Caramel Oat Latte', desc: 'Double espresso poured over ice with creamy oat milk and house-made salted caramel.', price: '£4.40', tag: 'VG' },
+        { name: 'Elderflower & Mint Spritz', desc: 'Sparkling botanical refresher with pressed lime and fresh garden mint.', price: '£3.80', tag: 'VG' },
+        { name: 'Matcha Iced Cloud', desc: 'Ceremonial grade Uji matcha whisked cold over oat milk and ice.', price: '£4.60', tag: 'GF' },
+        { name: 'Freshly Pressed Orange Juice', desc: '100% pure chilled Valencia oranges pressed to order every morning.', price: '£3.95', tag: 'GF' },
+      ]
+    };
+
+    const menuGrid = document.getElementById('menu-grid');
+    const menuTabs = document.querySelectorAll('.menu-tab');
+
+    function renderMenu(category) {
+      const items = menuData[category] || menuData.brunch;
+      menuGrid.innerHTML = items.map(item => `
+        <div class="menu-fade bg-white rounded-2xl p-6 border border-espresso/8 shadow-soft hover:border-terracotta/40 transition-all duration-300 flex justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-serif text-xl font-semibold text-espresso">${item.name}</h3>
+              ${item.tag ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wider ${item.tag === 'VG' ? 'bg-sage/15 text-sage' : item.tag === 'GF' ? 'bg-terracotta/15 text-terracotta-dark' : 'bg-stonewarm text-espresso/75'}">${item.tag}</span>` : ''}
+            </div>
+            <p class="text-sm text-espresso/65 leading-relaxed">${item.desc}</p>
+          </div>
+          <span class="font-serif text-xl font-medium text-terracotta shrink-0">${item.price}</span>
+        </div>
+      `).join('');
+    }
+
+    menuTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        menuTabs.forEach(t => {
+          t.classList.remove('bg-espresso', 'text-linen', 'shadow-soft');
+          t.classList.add('bg-white', 'text-espresso/75', 'border', 'border-espresso/10');
+        });
+        tab.classList.add('bg-espresso', 'text-linen', 'shadow-soft');
+        tab.classList.remove('bg-white', 'text-espresso/75', 'border', 'border-espresso/10');
+        renderMenu(tab.dataset.category);
+      });
+    });
+
+    // Initial menu load
+    renderMenu('brunch');
+
+    // 3. Video Preview Modal
+    const videoTrigger = document.getElementById('video-trigger');
+    const videoModal = document.getElementById('video-modal');
+    const videoClose = document.getElementById('video-close');
+
+    function openVideoModal() {
+      videoModal.classList.remove('hidden');
+      videoModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVideoModal() {
+      videoModal.classList.add('hidden');
+      videoModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    videoTrigger.addEventListener('click', openVideoModal);
+    videoTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openVideoModal();
+      }
+    });
+    videoClose.addEventListener('click', closeVideoModal);
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
+
+    // 4. Enquiry Form Toast Notification
+    const enquiryForm = document.getElementById('enquiry-form');
+    const toast = document.getElementById('toast');
+
+    enquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      enquiryForm.reset();
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3600);
+    });
+
+    // 5. Smooth Scroll Reveal via IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
